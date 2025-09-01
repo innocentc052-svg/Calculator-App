@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1.0, initial-scale=1.0">
+    <title>Calculator</title>
+</head>
+<body>
+    <div id="calculator" class="calc">
+
+        <center>
+           <h2> <u>Calculator</h2>
+            <br/>
+            <br/>
+        <textarea id="answer" readonly>0</textarea><br/><br/>
+        <button onclick="appendToResult(1)">1</button>
+        <button onclick="appendToResult(2)">2</button>
+        <button onclick="appendToResult(3)">3</button><br/>
+        <button onclick="appendToResult(4)">4</button>
+        <button onclick="appendToResult(5)">5</button>
+        <button onclick="appendToResult(6)">6</button><br/>
+        <button onclick="appendToResult(7)">7</button>
+        <button onclick="appendToResult(8)">8</button>
+        <button onclick="appendToResult(9)">9</button><br/>
+        <button onclick="appendToResult(0)">0</button>
+        <button onclick="appendToResult('+')">+</button>
+        <button onclick="appendToResult('-')">-</button><br/>
+        <button onclick="solve()" >=</button>
+        <button onclick="appendToResult('.')">.</button>
+        <button onclick="appendToResult('/')">/</button>
+        <button onclick="appendToResult('*')">*</button>
+        <button onclick="appendToResult(22/7)">Pi</button>
+        <button onclick="square()">square</button>
+        <button onclick="squareroot()">Squareroot</button>
+        <button onclick="cosine()">cos</button>
+        <button onclick="tangent()">tan</button>
+        <button onclick="log()">log</button>
+        <button onclick="appendToResult('**')">^</button>
+            <button onclick="sin()">sin</button>
+            <button onclick="approx()">Approximate</button>
+            <button onclick="answer.innerHTML = '0'">AC</button>
+            <button onclick="answer.innerHTML = answer.innerHTML.slice(0,-1); if(answer.innerHTML<= ''){
+answer.innerHTML = '0'
+            }">X</button>
+          
+    </center>
+    </div>
+    <style>
+        .calc{
+            width: 400px;
+            height: 650px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            cursor: move;
+            position: absolute;
+        }
+        #answer{
+            width: 350px;
+            height: 50px;
+            border: 1px solid black;
+            border-radius: 5px;
+            box-shadow: 5px rgb(0,0,0.2);
+            text-align: right;
+            font-size: 20px;
+        }
+        button{
+            width: 100px;
+            height: 50px;
+            color: white;
+            background-color: rgb(33, 199, 33);
+            border-color: rgb(66, 185, 66);
+            border-radius: 4px;
+            border:1px solid white;
+        }
+    </style>
+    <script>
+        const answer = document.getElementById("answer")
+        const calc = document.getElementById("calculator")
+        let isd = false
+        let offsetX,offsetY
+        function appendToResult(value){
+           
+     
+            if (answer.innerHTML === '0') {
+                answer.innerHTML = value;
+            } else {
+               answer.innerHTML += value;
+            }
+        }
+       
+        document.addEventListener("keypress",()=>{
+            if(KeyboardEvent = 'Enter'){
+                solve()
+            }
+        })
+        function solve(){
+            
+            try {
+                const so = eval(answer.value)
+            answer.innerHTML = so
+            } catch (error) {
+                alert('Error',error)
+                answer.innerHTML = '0'
+            }
+
+          
+        }
+        function squareroot(){
+           const so2 = Math.sqrt(answer.value)
+           answer.innerHTML = so2
+        }
+        function square(){
+            const so3 = answer.value*answer.value
+            answer.innerHTML = so3
+        }
+        function cosine(){
+            const so4 = Math.cos(answer.value)
+            answer.innerHTML = so4
+        }
+        function tangent(){
+            const so5 = Math.tan(answer.value)
+            answer.innerHTML = so5
+        }
+        function sin(){
+            const so6 = Math.sin(answer.value)
+            answer.innerHTML = so6
+        }
+        function log(){
+            const so7 = Math.log(answer.value)
+            answer.innerHTML = so7
+        }
+        function approx(){
+            const so8 = Math.round(answer.value)
+            answer.innerHTML = so8
+        }
+       
+       calc.addEventListener("mousedown",(e)=>{
+            isd = true
+offsetX = e.clientX - calc.offsetLeft;
+offsetY = e.clientY - calc.offsetTop;
+        })
+        document.addEventListener("mousemove",(e)=>{
+            if(isd){
+          calc.style.left = `${e.clientX - offsetX}px`
+        calc.style.top = `${e.clientY - offsetY}px`
+            }
+        })
+        document.addEventListener("mouseup",()=>{
+isd = false
+        })
+    </script>
+    
+</body>
+</html>
